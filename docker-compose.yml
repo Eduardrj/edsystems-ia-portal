@@ -23,6 +23,13 @@ services:
       - IMAGE_GENERATION_MODEL=${IMAGE_GENERATION_MODEL:-@cf/black-forest-labs/flux-1-schnell}
     volumes:
       - open-webui-data:/app/backend/data
+    # Publicação via Traefik (padrão da VPS: Traefik em modo host, só labels)
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.edsystems-ia.entrypoints=websecure"
+      - "traefik.http.routers.edsystems-ia.rule=Host(`ia.edsystems.com.br`)"
+      - "traefik.http.routers.edsystems-ia.tls.certresolver=letsencrypt"
+      - "traefik.http.services.edsystems-ia.loadbalancer.server.port=8080"
 
 volumes:
   open-webui-data:

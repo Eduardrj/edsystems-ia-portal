@@ -57,6 +57,7 @@ Na VPS, o script [scripts/instalar-vps.sh](scripts/instalar-vps.sh) faz o clone,
 ## Roadmap
 
 - [x] Portal no ar ligado ao gateway de LLMs gratuitas
+- [x] Publicado em https://ia.edsystems.com.br (Traefik + Let's Encrypt)
 - [ ] Geração de imagem dentro do chat
 - [ ] Ferramenta de vídeo (CogVideoX Flash)
 - [ ] Agentes prontos: atendimento WhatsApp, conteúdo para redes sociais, EAD
