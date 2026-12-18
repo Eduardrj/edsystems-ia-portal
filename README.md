@@ -58,8 +58,8 @@ Na VPS, o script [scripts/instalar-vps.sh](scripts/instalar-vps.sh) faz o clone,
 
 - [x] Portal no ar ligado ao gateway de LLMs gratuitas
 - [x] Publicado em https://ia.edsystems.com.br (Traefik + Let's Encrypt)
-- [ ] Geração de imagem dentro do chat
-- [ ] Ferramenta de vídeo (CogVideoX Flash)
+- [x] Geração de imagem dentro do chat (12 ferramentas, 17/12/2026)
+- [x] Ferramenta de vídeo (CogVideoX Flash via NovAI, testada 17/12/2026)
 - [ ] Agentes prontos: atendimento WhatsApp, conteúdo para redes sociais, EAD
 - [ ] Base de conhecimento (RAG) por cliente
 - [ ] Planos e controle de acesso por cliente
