@@ -3,10 +3,19 @@ services:
     image: ghcr.io/open-webui/open-webui:main
     container_name: edsystems-ia-portal
     restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.edsystems-ia.entrypoints=websecure"
+      - "traefik.http.routers.edsystems-ia.rule=Host(`ia.edsystems.com.br`)"
+      - "traefik.http.routers.edsystems-ia.tls.certresolver=letsencrypt"
+      - "traefik.http.services.edsystems-ia.loadbalancer.server.port=8080"
     ports:
       # Só localhost: o acesso público entra pelo proxy reverso (Traefik/Nginx) da VPS
       - "127.0.0.1:${WEBUI_PORT:-3002}:8080"
     environment:
+      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY:?defina WEBUI_SECRET_KEY no .env (openssl rand -hex 32)}
+      - DEFAULT_LOCALE=${DEFAULT_LOCALE:-pt-BR}
+      - DEFAULT_MODELS=${DEFAULT_MODELS:-auto:padrao}
       # Gateway compatível com OpenAI (FreeLLMAPI na mesma VPS)
       - OPENAI_API_BASE_URL=${OPENAI_API_BASE_URL:-https://freellmapi.srv1767970.hstgr.cloud/v1}
       - OPENAI_API_KEY=${OPENAI_API_KEY:?defina OPENAI_API_KEY no .env}
