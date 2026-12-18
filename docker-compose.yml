@@ -20,8 +20,6 @@ services:
       - OPENAI_API_BASE_URL=${OPENAI_API_BASE_URL:-https://freellmapi.srv1767970.hstgr.cloud/v1}
       - OPENAI_API_KEY=${OPENAI_API_KEY:?defina OPENAI_API_KEY no .env}
       # Sem Ollama local por padrão (modelos vêm do gateway)
-      - DEFAULT_LOCALE=${DEFAULT_LOCALE:-pt-BR}
-      - DEFAULT_MODELS=${DEFAULT_MODELS:-auto:padrao}
       - ENABLE_OLLAMA_API=${ENABLE_OLLAMA_API:-false}
       - WEBUI_NAME=${WEBUI_NAME:-edsystems IA}
       # Cadastro fechado depois de criar o admin: mude para false no .env
@@ -34,13 +32,6 @@ services:
       - IMAGE_GENERATION_MODEL=${IMAGE_GENERATION_MODEL:-@cf/black-forest-labs/flux-1-schnell}
     volumes:
       - open-webui-data:/app/backend/data
-    # Publicação via Traefik (padrão da VPS: Traefik em modo host, só labels)
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.edsystems-ia.entrypoints=websecure"
-      - "traefik.http.routers.edsystems-ia.rule=Host(`ia.edsystems.com.br`)"
-      - "traefik.http.routers.edsystems-ia.tls.certresolver=letsencrypt"
-      - "traefik.http.services.edsystems-ia.loadbalancer.server.port=8080"
 
 volumes:
   open-webui-data:
